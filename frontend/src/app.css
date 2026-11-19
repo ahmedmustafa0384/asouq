@@ -1,0 +1,169 @@
+:root {
+    --primary-color: #F38120;
+    --secondary-color: #2B3092;
+    --text-color: #707070;
+    --bg-color: #E7EAF0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+a:visited {
+    color: inherit;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+ul {
+    list-style-type: none;
+
+}
+
+li {
+    list-style: none;
+}
+
+main {
+    margin-right: 15%;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    width: 85%;
+    min-height: 90vh;
+}
+
+main section {
+    width: 90%;
+}
+
+.search {
+    width: 80%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 2px;
+    margin: 1% auto;
+    box-shadow: inset 0 0 0 1px #E7EAF0;
+    border: none;
+    outline: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.searchInput {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search input {
+    width: 100%;
+    height: 50px;
+    border: none;
+    outline: none;
+    font-size: 1.1rem;
+    padding: 5px;
+}
+
+.search input::placeholder {
+    color: #ccc;
+}
+
+.search label {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.search p {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 200px;
+    height: 50px;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 3px 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+
+
+}
+
+.tableBtn {
+    cursor: pointer;
+    background-color: var(--secondary-color);
+    color: white;
+    border: 0;
+    border-radius: 5px;
+    padding: 10px 20px;
+}
+
+.filter {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    position: sticky;
+    top: 8%;
+    gap: 25px;
+    margin-bottom: 10px;
+}
+
+.filter button {
+    max-width: max-content;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: -.5%;
+    text-wrap: nowrap;
+}
+
+@media screen and (max-width: 768px) {
+    main {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .search {
+        width: 90%;
+    }
+
+    .search p {
+        width: 100%;
+        height: 50px;
+        padding: 3px 20px;
+    }
+
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}

@@ -1,0 +1,143 @@
+.dashboardStats {
+    padding: 20px 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-shrink: 3;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.statCard {
+    flex: 0 0 calc(33.333% - 20px);
+    /* This sets each card to take up exactly 1/3 of the container width minus the gap */
+    max-width: calc(33.333% - 20px);
+    box-sizing: border-box;
+    background-color: #fff;
+    box-shadow: #f1f1f1 0 0 7px 0 inset;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.statCard h2 {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+}
+
+.dashboardLists {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+.dashboardChart {
+    margin: auto;
+    width: 80%;
+    background-color: #fff;
+    box-shadow: #fff 0 0 2px 0;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.listCard {
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: #fff 0 0 2ox;
+    width: 30%;
+}
+
+.listCard h3 {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.listCard ul {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    width: 100%;
+}
+
+.listCard ul li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* إضافة Media Queries للتوافق مع شاشات الموبايل */
+@media screen and (max-width: 768px) {
+    .dashboardStats {
+        padding: 10px;
+    }
+
+    .statCard {
+        flex: 0 0 calc(50% - 20px);
+        max-width: calc(50% - 20px);
+        padding: 15px;
+    }
+
+    .statCard h2 {
+        font-size: 1.2rem;
+    }
+
+    .dashboardLists {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .listCard {
+        width: 90%;
+        margin-bottom: 15px;
+    }
+
+    .listCard h3 {
+        font-size: 1.2rem;
+    }
+
+    .dashboardChart {
+        width: 95%;
+        padding: 10px;
+    }
+}
+
+/* للشاشات الصغيرة جداً مثل الهواتف الصغيرة */
+@media screen and (max-width: 480px) {
+    .statCard {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding: 10px;
+    }
+
+    .statCard h2 {
+        font-size: 1.1rem;
+    }
+
+    .listCard {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .listCard h3 {
+        font-size: 1.1rem;
+    }
+
+    .dashboardChart {
+        width: 100%;
+    }
+}

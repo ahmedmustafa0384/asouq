@@ -1,0 +1,201 @@
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 50px;
+    gap: 50px;
+}
+
+.imageContainer {
+    width: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 450px;
+    overflow: hidden;
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.2);
+}
+
+.imageContainer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.textContainer {
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.textContainer h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.textContainer .marketName {
+    font-size: 16px;
+    color: var(--text-color);
+}
+
+.textContainer .description {
+    font-size: 20px;
+    color: var(--text-color);
+}
+
+.textContainer .price {
+    font-size: 24px;
+    color: var(--secondary-color);
+}
+
+.textContainer button {
+    width: 200px;
+    height: 50px;
+    background-color: var(--secondary-color);
+    color: white;
+    font-size: 20px;
+    border: 2px solid var(--secondary-color);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+    font-size: 25px;
+}
+
+.textContainer button:hover {
+    background-color: white;
+    color: var(--secondary-color);
+}
+
+.ratingContainer {
+    margin: 20px 0;
+    direction: rtl;
+}
+
+.ratingContainer span {
+    font-size: 40px;
+    margin: 0 2px;
+    transition: all 0.2s ease;
+}
+
+.ratingContainer span:hover {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.buyContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.buy {
+    background-color: white;
+    border-radius: 15px;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    direction: rtl;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.buy h2 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+.inputContainer {
+    margin-bottom: 20px;
+}
+
+.inputContainer label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #444;
+}
+
+.inputContainer input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.inputContainer input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    outline: none;
+}
+
+.buy p {
+    font-weight: bold;
+    color: #2ecc71;
+    font-size: 18px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.buy button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+    transition: background-color 0.3s;
+    font-weight: 600;
+}
+
+.buy button:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+.buy form {
+    display: flex;
+    flex-direction: column;
+}
+
+@media screen and (max-width: 768px) {
+    .container {
+        flex-direction: column-reverse;
+    }
+
+    .imageContainer {
+        width: 80%;
+    }
+
+    .textContainer {
+        width: 80%;
+    }
+
+}

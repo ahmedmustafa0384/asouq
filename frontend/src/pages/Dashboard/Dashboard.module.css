@@ -1,0 +1,1040 @@
+table {
+    border: 1px solid var(--secondary-color);
+    width: 90%;
+    margin: auto;
+}
+
+thead {
+    background-color: var(--secondary-color);
+    color: #fff;
+}
+
+th {
+    padding: 10px 0;
+    text-align: center;
+}
+
+td {
+    padding: 10px 0;
+    text-align: center;
+}
+
+table .icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+}
+
+table .icon svg {
+    cursor: pointer;
+}
+
+main section {
+    display: flex;
+    justify-content: start;
+    align-items: start;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.massage {
+    box-shadow: 0 0 6px 0 #E7EAF0 inset;
+    width: 100%;
+    padding: 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.replyButton {
+    background: var(--secondary-color);
+    color: #fff;
+    align-self: flex-end;
+    border: 0;
+    margin-top: 10px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.drower {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.drower img {
+    width: 40vw;
+    height: 35%;
+}
+
+.details {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.details .detailsContainer {
+    width: 50%;
+    height: 50%;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 6px 0 #E7EAF0;
+    padding: 20px;
+}
+
+.details .detailsContainer .detailsItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.details .detailsContainer .detailsItem img {
+    width: 20%;
+    font-weight: bold;
+}
+
+.details .detailsContainer h1 {
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.details .detailsContainer p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.details .detailsContainer button {
+    background-color: var(--secondary-color);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.details .detailsContainer button:hover {
+    background-color: #fff;
+    color: var(--secondary-color);
+    border: 1px solid var(--secondary-color);
+}
+
+.details .detailsContainer button:active {
+    background-color: var(--secondary-color);
+    color: #fff;
+    border: none;
+}
+
+.detailsItemList {
+    margin: auto;
+}
+
+.detailsItemList ul li {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.addProduct {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background-color: hsla(0, 0%, 0%, 0.1);
+    width: 100%;
+    height: 100vh;
+}
+
+.addProductForm {
+    width: 30%;
+    background-color: #fff;
+    border-radius: 25px;
+    padding: 10px;
+    box-shadow: #E7EAF0 0 0 2px 0;
+}
+
+.addProductFormContent {
+    display: flex;
+    justify-content: start;
+    align-items: start;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.addProductFormContent label {
+    width: 20%;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.addProductFormContent input {
+    width: 80%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #E7EAF0;
+    outline: none;
+}
+
+.addProductFormContent input:focus {
+    box-shadow: #E7EAF0 0 0 2px 0 inset;
+}
+
+.addProductFormContent textarea {
+    width: 80%;
+    height: 100px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #E7EAF0;
+    outline: none;
+}
+
+.addProductForm button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #E7EAF0;
+    outline: none;
+    background-color: var(--secondary-color);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.addProductForm button:hover {
+    background-color: #fff;
+    color: var(--secondary-color);
+    border: 1px solid var(--secondary-color);
+}
+
+.addProductForm button:active {
+    background-color: var(--secondary-color);
+    color: #fff;
+    border: none;
+}
+
+.prodactsContener {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: start;
+    gap: 20px;
+}
+
+/* إضافة Media Queries للتوافق مع شاشات الموبايل */
+.addOrder {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 2rem;
+
+}
+
+.addOrderForm {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 90%;
+    height: 80%;
+    max-width: 500px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow-y: scroll;
+}
+
+.addOrderFormHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.addOrderFormHeader button {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #666;
+}
+
+.addOrderFormInput {
+    margin-bottom: 1.5rem;
+}
+
+.addOrderFormInput label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.addOrderFormInput select,
+.addOrderFormInput input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.addOrderForm button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1rem;
+    margin-top: 1rem;
+}
+
+.addOrderForm button:hover {
+    background: #0056b3;
+}
+
+.addOrderForm button:active {
+    background: #004494;
+    transform: scale(0.98);
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #E7EAF0;
+    outline: none;
+}
+
+.customSelect {
+    position: relative;
+    width: 100%;
+}
+
+.customSelect input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.productList {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.productItem {
+    padding: 0.75rem;
+    cursor: pointer;
+}
+
+.productItem:hover {
+    background: #f5f5f5;
+}
+
+.detailsContainer {
+    padding: 20px;
+}
+
+.detailRow {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-radius: 5px;
+}
+
+.detailRow span:first-child {
+    font-weight: bold;
+}
+
+.SendMassage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 20px 0;
+    background-color: rgba(0, 0, 0, .5);
+}
+
+.SendMassageContainer {
+    background-color: #fff;
+    border-radius: 25px;
+    padding: 20px;
+    box-shadow: #E7EAF0 0 0 2px 0;
+    width: 50%;
+    height: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    gap: 20px;
+    flex-direction: column;
+}
+
+.SendMassageItem {
+    width: 80%;
+}
+
+.SendMassageItem textarea {
+    width: 100%;
+    margin: 20px 0;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #E7EAF0;
+    outline: none;
+}
+
+.SendMassage button {
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: 1px solid var(--secondary-color);
+    background-color: var(--secondary-color);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.accountTogele {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.accountTogeleContainer {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    width: 300px;
+    max-width: 90%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.accountTogeleContainer h1 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 24px;
+    text-align: center;
+}
+
+.accountTogeleContainer input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.accountTogeleContainer input:focus {
+    outline: none;
+    border-color: #4a90e2;
+    box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+}
+
+.accountTogele button {
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+
+.accountTogele button:hover {
+    background-color: #3a7bc8;
+}
+
+/* For RTL support (since your text appears to be in Arabic) */
+.accountTogeleContainer h1,
+.accountTogeleContainer input,
+.accountTogele button {
+    direction: rtl;
+}
+
+@media screen and (max-width: 768px) {
+    table {
+        width: 100%;
+        font-size: 0.8rem;
+    }
+
+    th,
+    td {
+        padding: 5px 2px;
+    }
+
+    table .icon {
+        gap: 10px;
+        font-size: 1rem;
+    }
+
+    .details .detailsContainer {
+        width: 90%;
+        height: auto;
+        overflow-y: auto;
+        max-height: 80vh;
+    }
+
+    .details .detailsContainer h1 {
+        font-size: 1.2rem;
+    }
+
+    .details .detailsContainer p {
+        font-size: 0.9rem;
+    }
+
+    .addProductForm {
+        width: 90%;
+        padding: 15px;
+    }
+
+    .addProductFormContent {
+        flex-direction: column;
+    }
+
+    .addProductFormContent label {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    .addProductFormContent input,
+    .addProductFormContent textarea {
+        width: 100%;
+    }
+
+    .prodactsContener {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* للشاشات الصغيرة جداً مثل الهواتف الصغيرة */
+@media screen and (max-width: 480px) {
+    table {
+        font-size: 0.7rem;
+    }
+
+    table .icon {
+        gap: 5px;
+        font-size: 0.9rem;
+    }
+
+    .details .detailsContainer {
+        width: 95%;
+        padding: 10px;
+    }
+
+    .details .detailsContainer .detailsItem img {
+        width: 30%;
+    }
+}
+
+/* تنسيق النافذة المنبثقة لإضافة مدير */
+.addManger {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    direction: rtl;
+}
+
+.addMangerContent {
+    background-color: white;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.addMangerHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.addMangerHeader h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.addMangerHeader button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.addMangerHeader button:hover {
+    color: #f44336;
+}
+
+.addMangerHeader i {
+    margin-left: 5px;
+    font-size: 1.2rem;
+}
+
+.addMangerBody {
+    padding: 20px;
+}
+
+.addMangerBodyInput {
+    margin-bottom: 15px;
+}
+
+.addMangerBodyInput label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #333;
+}
+
+.addMangerBodyInput input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.addMangerBodyInput input:focus {
+    outline: none;
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+.btnGroup {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.btnGroup label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: #f5f5f5;
+    border: 1px dashed #aaa;
+    border-radius: 4px;
+    padding: 15px;
+    cursor: pointer;
+    width: 48%;
+    min-height: 80px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.btnGroup label:hover {
+    background-color: #e9e9e9;
+    border-color: #888;
+}
+
+.IDBtn {
+    display: none;
+}
+
+.addMangerBody>button {
+    width: 100%;
+    padding: 12px;
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.addMangerBody>button:hover {
+    background-color: #3a7bc8;
+}
+
+/* Product Details Modal Styles */
+.productDetailsOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.productDetailsModal {
+    background-color: white;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    direction: rtl;
+}
+
+.closeButton {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    z-index: 10;
+}
+
+.closeButton:hover {
+    color: #000;
+}
+
+.productDetailsContent {
+    display: flex;
+    padding: 20px;
+}
+
+.productImageContainer {
+    flex: 0 0 40%;
+    padding: 10px;
+}
+
+.productImage {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: 0 0 6px 0 #E7EAF0;
+}
+
+.productInfo {
+    flex: 0 0 60%;
+    padding: 10px 20px;
+}
+
+.productInfo h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 24px;
+    color: var(--secondary-color);
+}
+
+.marketName {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.description {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.reviews {
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.reviews h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+    color: var(--secondary-color);
+}
+
+.reviewItem {
+    background-color: #f9f9f9;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.actionButtons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.editButton,
+.deleteButton,
+.approveButton,
+.saveButton,
+.cancelButton {
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: bold;
+    border: 1px solid;
+    transition: all 0.3s ease;
+}
+
+.editButton {
+    background-color: var(--secondary-color);
+    color: white;
+    border-color: var(--secondary-color);
+}
+
+.editButton:hover {
+    background-color: white;
+    color: var(--secondary-color);
+}
+
+.deleteButton {
+    background-color: #e63946;
+    color: white;
+    border-color: #e63946;
+}
+
+.deleteButton:hover {
+    background-color: white;
+    color: #e63946;
+}
+
+.approveButton {
+    background-color: #2a9d8f;
+    color: white;
+    border-color: #2a9d8f;
+}
+
+.approveButton:hover {
+    background-color: white;
+    color: #2a9d8f;
+}
+
+.saveButton {
+    background-color: #2a9d8f;
+    color: white;
+    border-color: #2a9d8f;
+}
+
+.saveButton:hover {
+    background-color: white;
+    color: #2a9d8f;
+}
+
+.cancelButton {
+    background-color: #6c757d;
+    color: white;
+    border-color: #6c757d;
+}
+
+.cancelButton:hover {
+    background-color: white;
+    color: #6c757d;
+}
+
+/* Form styles for editing */
+.formGroup {
+    margin-bottom: 15px;
+}
+
+.formGroup label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.formGroup input,
+.formGroup textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #E7EAF0;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+    box-shadow: 0 0 6px 0 #E7EAF0 inset;
+}
+
+.formGroup textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Loading state for buttons */
+.loadingButton {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Success message */
+.successMessage {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 10px 15px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+/* Error message */
+.errorMessage {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px 15px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+/* No results message */
+.noResults {
+    text-align: center;
+    padding: 20px;
+    font-size: 18px;
+    color: #6c757d;
+}
+
+/* Responsive styles for product details */
+@media screen and (max-width: 768px) {
+    .productDetailsContent {
+        flex-direction: column;
+    }
+
+    .productImageContainer,
+    .productInfo {
+        flex: 0 0 100%;
+    }
+
+    .reviewItem {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .actionButtons {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .productDetailsModal {
+        width: 95%;
+        max-height: 80vh;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .productInfo h2 {
+        font-size: 20px;
+    }
+
+    .reviews h3 {
+        font-size: 16px;
+    }
+
+    .editButton,
+    .deleteButton,
+    .approveButton,
+    .saveButton,
+    .cancelButton {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+}
+
+/* تصميم متجاوب للشاشات الصغيرة */
+@media (max-width: 600px) {
+    .btnGroup label {
+        width: 100%;
+    }
+
+    .addMangerContent {
+        width: 95%;
+    }
+}

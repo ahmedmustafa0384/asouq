@@ -1,0 +1,261 @@
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh + 100px);
+    background-color: #f1f1f1;
+}
+
+.formContainer {
+    width: 50%;
+    text-align: center;
+    background-color: #fff;
+    border: 2px solid var(--primary-color);
+    border-radius: 10px;
+    box-shadow: 0 0 10px #E7EAF0;
+    padding: 20px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.formContainer h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+form {
+    width: 90%;
+}
+
+.formGroup input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #f1f1f1;
+}
+
+.formGroup {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    flex-direction: column;
+}
+
+.IDBtn {
+    display: none;
+}
+
+.btnGroup {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.btnGroup label {
+    width: 50%;
+    font-size: 14px;
+    font-weight: 400;
+    color: #fff;
+    background-color: var(--primary-color);
+    margin: 5px;
+    padding: 5px;
+    border-radius: 10px 0 10px 0;
+    border: var(--primary-color) 2px solid;
+
+}
+
+.btnGroup label:hover {
+    background-color: #fff;
+    color: var(--primary-color);
+    border: var(--primary-color) 2px solid;
+    cursor: pointer;
+}
+
+.submitBtn {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    background-color: var(--primary-color);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    border: var(--primary-color) 2px solid;
+}
+
+.submitBtn:hover {
+    background-color: #fff;
+    color: var(--primary-color);
+    border: var(--primary-color) 2px solid;
+}
+
+.textContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.imgContainer {
+    width: 50;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    width: 350px;
+}
+
+.imgContainer img {
+    background-color: transparent;
+    position: relative;
+    z-index: 1;
+    width: 350px;
+}
+
+.imgContainer::after {
+    content: '';
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background-image: url('/src/assets/banner.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: transparent;
+    border-radius: 10px;
+    top: -10px;
+    right: 162px;
+    z-index: 0;
+}
+
+.textContainer .text {
+    background-color: #fff;
+    padding: 50px 20px;
+    width: 50%;
+    text-align: center;
+    border-radius: 1rem;
+    box-shadow: 0 0 10px #E7EAF0;
+    border: 2px solid var(--primary-color);
+
+
+}
+
+.textContainer .text h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.textContainer .text ul {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--secondary-color);
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.inmarket .intext {
+    font-size: 3rem;
+    color: var(--primary-color);
+}
+
+.inmarket .markettext {
+    font-size: 3rem;
+    color: var(--secondary-color);
+}
+
+.imageUploadContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.imagePreview {
+    margin-top: 10px;
+    width: 100%;
+    max-width: 200px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.previewImage {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.passwordInputContainer {
+    position: relative;
+    display: flex;
+    width: 100%;
+}
+
+.passwordInputContainer input {
+    flex: 1;
+}
+
+.passwordToggle {
+    position: absolute;
+    left: 10px;
+    /* للتنسيق من اليسار لأن النص بالعربية */
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #555;
+    font-size: 14px;
+    padding: 5px;
+}
+
+.passwordToggle:hover {
+    color: #000;
+}
+
+
+/* Media Queries */
+@media (max-width: 600px) {
+    .container {
+        grid-template-columns: 1fr;
+        height: auto;
+        width: 100vw;
+    }
+
+    .formContainer {
+        width: 80%;
+    }
+
+    .textContainer .text {
+        width: 80%;
+    }
+
+    .imgContainer {
+        width: 80vw;
+    }
+
+    .imgContainer::after {
+        display: none !important;
+        opacity: 0;
+        visibility: hidden;
+        width: 0;
+        height: 0;
+        background: none;
+    }
+
+}
