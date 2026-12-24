@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import style from "./Singup.module.css";
 import logo from "../../assets/logo.png";
 import axiosConfige from "../../Config/axiosConfige";
@@ -14,7 +14,6 @@ const Singuprep = () => {
     phone: "",
     BusinessRecords: null,
     taxID: null,
-    role: "market",
   });
 
   const [errors, setErrors] = useState({});
@@ -29,7 +28,7 @@ const Singuprep = () => {
   });
 
   // تنظيف عناوين URL المعاينة عند إلغاء تحميل المكون
-  useState(() => {
+  useEffect(() => {
     return () => {
       if (previewUrls.BusinessRecords) {
         URL.revokeObjectURL(previewUrls.BusinessRecords);

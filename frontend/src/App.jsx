@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import "./app.css";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useNavigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "./Context/AuthContext";
 
 const Navbar = lazy(() => import("./components/Navbar/Navbar"));
@@ -57,6 +57,12 @@ import DashboardMarketMassage from "./pages/Dashboard/Market/DashboardMarketMass
 import NotFound from "./pages/NotFound/NotFound";
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+
+  if (!isAuthenticated) {
+    navigate("/login/user");
+    return null;
+  }
 
   return children;
 }

@@ -22,6 +22,6 @@ router.get("/state/:state", isManger, getOrderByState);
 router.put("/approve/:id", isManger, approveOrder);
 router.get("/search/:search", isAuth, getOrderSearch);
 router.get("/:id", isAuth, getOrderById);
-router.delete("/:id", deleteOrder);
+router.delete("/:id", isAuth, deleteOrder);
 
 module.exports = router;

@@ -52,11 +52,16 @@ const getUserMessages = async (req, res) => {
     const massages = await Message.find({
       to: req.user.id,
     }).sort({ timestamp: -1 });
-    for (massage of massages) {
-      const manger = await Manger.findById({ _id: massage.from }, "name");
+
+    // Batch resolve sender names instead of per-message findById (N+1 fix)
+    const fromIds = [...new Set(massages.map((m) => String(m.from)))];
+    const senders = await Manger.find({ _id: { $in: fromIds } }, "name");
+    const senderMap = new Map(senders.map((s) => [String(s._id), s.name]));
+
+    for (const massage of massages) {
       const addData = {
         massage: massage.content,
-        manger: manger,
+        manger: senderMap.get(String(massage.from)) || null,
       };
       data.push(addData);
     }
@@ -96,23 +101,36 @@ const createMessagForManger = async (req, res) => {
 };
 const getMassageForManger = async (req, res) => {
   const data = [];
-  let from = "";
   try {
     const massages = await Message.find({ to: req.user.id });
+
+    // Collect all sender IDs by model type for batched lookups
+    const marketIds = [];
+    const repIds = [];
+    for (const m of massages) {
+      if (m.fromModel === "market") marketIds.push(String(m.from));
+      if (m.fromModel === "representative") repIds.push(String(m.from));
+    }
+
+    const markets = await Market.find({ _id: { $in: marketIds } }, "name");
+    const marketMap = new Map(markets.map((m) => [String(m._id), m.name]));
+
+    const reps = await Representative.find({ _id: { $in: repIds } }, "name");
+    const repMap = new Map(reps.map((r) => [String(r._id), r.name]));
+
     for (const massage of massages) {
+      let fromName = "غير معروف";
       if (massage.fromModel === "market") {
-        from = (await Market.findById(massage.from, "name")) || "غير معروف";
+        fromName = marketMap.get(String(massage.from)) || "غير معروف";
       }
       if (massage.fromModel === "representative") {
-        from =
-          (await Representative.findById(massage.from, "name")) || "غير معروف";
+        fromName = repMap.get(String(massage.from)) || "غير معروف";
       }
-      console.log(from);
       const addData = {
         id: massage._id,
         massage: massage.content,
         fromID: massage.from,
-        from: from.name || "غير معروف",
+        from: fromName,
         fromModel: massage.fromModel,
       };
       data.unshift(addData);

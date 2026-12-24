@@ -3,7 +3,7 @@ import Style from "./Login.module.css";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import axiosConfige from "../../Config/axiosConfige";
-export default function LoginRep() {
+export default function LoginMarket() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [user, setUser] = useState({ 

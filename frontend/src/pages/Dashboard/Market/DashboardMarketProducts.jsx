@@ -151,7 +151,7 @@ export default function DashboardProdacte() {
           }
         })
         .catch((error) => {
-          setError(error.response?.massage || "Error deleting product");
+          setError(error.response?.message || "Error deleting product");
         });
     }
   };
@@ -232,7 +232,7 @@ export default function DashboardProdacte() {
     return <LoadingSpinner />;
   }
   if (error) {
-    return <h1 style={{ textAlign: "center" }}>{error.massage}</h1>;
+    return <h1 style={{ textAlign: "center" }}>{error.message}</h1>;
   }
   
   return (

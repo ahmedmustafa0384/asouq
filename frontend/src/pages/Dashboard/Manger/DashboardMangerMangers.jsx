@@ -52,7 +52,7 @@ export default function DashboardMangerMangers() {
       })
       .catch((error) => {
          
-        setError(error.massage);
+        setError(error.message);
       });
   };
   const showaddMangerTogale = () => {

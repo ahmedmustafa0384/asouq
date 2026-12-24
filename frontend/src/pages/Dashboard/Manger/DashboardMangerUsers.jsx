@@ -41,7 +41,7 @@ export default function DashboardMangerUsers() {
       })
       .catch((error) => {
          
-        setError(error.massage);
+        setError(error.message);
       });
   };
 

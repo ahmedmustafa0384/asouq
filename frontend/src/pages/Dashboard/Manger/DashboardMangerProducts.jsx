@@ -144,7 +144,7 @@ export default function DashboardMangerProduct() {
         setData(res.data.data);
       })
       .catch((error) => {
-        setError(error.massage);
+        setError(error.message);
       });
   };
 

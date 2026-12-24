@@ -2,15 +2,17 @@ const { Storage } = require("@google-cloud/storage");
 const sharp = require("sharp");
 const path = require("path");
 
-const storage = new Storage({
-  keyFilename: path.join(
-    __dirname,
-    "../config/charming-aegis-452410-g1-72020a196d30.json",
-  ),
-  projectId: "charming-aegis-452410-g1",
-});
+const storageConfig = {};
+if (process.env.GCS_KEYFILE_PATH) {
+  storageConfig.keyFilename = process.env.GCS_KEYFILE_PATH;
+}
+if (process.env.GCS_PROJECT_ID) {
+  storageConfig.projectId = process.env.GCS_PROJECT_ID;
+}
 
-const bucket = storage.bucket("prodact-bucket");
+const storage = new Storage(storageConfig);
+
+const bucket = storage.bucket(process.env.GCS_BUCKET_NAME || "prodact-bucket");
 
 const uploadProductToGCS = async (file) => {
   const compressedImageBuffer = await sharp(file.buffer)

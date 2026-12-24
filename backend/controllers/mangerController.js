@@ -1,3 +1,4 @@
+const { escapeRegex } = require("../utils/pagination");
 const Manger = require("../model/mangerModel");
 const Mission = require("../model/missionModel");
 const Market = require("../model/marketModel");
@@ -11,12 +12,20 @@ const getAllManger = async (req, res) => {
   let data = [];
   try {
     const mangers = await Manger.find({}, ["id", "name"]);
+
+    // Batch mission counts per manger instead of per-manger find (N+1 fix)
+    const missionCounts = await Mission.aggregate([
+      { $group: { _id: "$manger", count: { $sum: 1 } } },
+    ]);
+    const countMap = new Map(
+      missionCounts.map((c) => [String(c._id), c.count])
+    );
+
     for (const manger of mangers) {
-      const Missions = await Mission.find({ manger: manger.id });
       const newManger = {
         id: manger.id,
         name: manger.name,
-        missions: Missions ? Missions.length : 0,
+        missions: countMap.get(String(manger.id)) || 0,
       };
       data.push(newManger);
     }
@@ -142,20 +151,29 @@ const searchInManger = async (req, res) => {
   let data = [];
   let mangers;
   try {
-    if (req.params.name == "undefined") {
+    const name = req.params.name;
+    const regex = name && name !== "undefined" ? new RegExp(escapeRegex(name), "i") : null;
+    if (!regex) {
       mangers = await Manger.find({}, ["name", "id"]);
     } else {
-      mangers = await Manger.find({ name: { $regex: req.params.name } }, [
-        "name",
-        "id",
-      ]);
+      mangers = await Manger.find({ name: regex }, ["name", "id"]);
     }
+
+    // Batch mission counts per manger instead of per-manger find (N+1 fix)
+    const mangerIds = mangers.map((m) => m.id);
+    const missionCounts = await Mission.aggregate([
+      { $match: { manger: { $in: mangerIds } } },
+      { $group: { _id: "$manger", count: { $sum: 1 } } },
+    ]);
+    const countMap = new Map(
+      missionCounts.map((c) => [String(c._id), c.count])
+    );
+
     for (const manger of mangers) {
-      const Missions = await Mission.find({ manger: manger.id });
       const newManger = {
         id: manger.id,
         name: manger.name,
-        missions: Missions.length,
+        missions: countMap.get(String(manger.id)) || 0,
       };
       data.push(newManger);
     }
@@ -222,6 +240,8 @@ const register = async (req, res) => {
       email,
       password: hashedPassword,
       phone,
+      role: "manger",
+      accounts: "0",
       identityFront: identityFrontUrl,
       identityBack: identityBackUrl,
     };
@@ -248,25 +268,22 @@ const register = async (req, res) => {
 };
 const updateAccount = async (req, res) => {
   const { id, account } = req.body;
+  const amount = parseFloat(account);
+  if (isNaN(amount)) {
+    return res.status(400).json({ message: "Invalid amount" });
+  }
   try {
-    const manger = await Manger.findById(id, ["accounts"]);
+    const manger = await Manger.findByIdAndUpdate(
+      id,
+      { $inc: { accounts: amount } },
+      { new: true }
+    );
     if (!manger) {
       return res.status(404).json({ message: "Manger not found" });
     }
-    const totalaccounts = +manger.accounts + +account;
-
-    // Add await here to execute the query
-    const mangerData = await Manger.findOneAndUpdate(
-      { _id: id },
-      { accounts: totalaccounts },
-      { new: true },
-    );
-
-    res.status(200).json({ message: "Account updated successfully" });
+    res.status(200).json({ message: "Account updated successfully", data: manger });
   } catch (error) {
-    res
-      .status(500)
-      .json({ message: "Error updating account", error: error.message });
+    res.status(500).json({ message: "Error updating account", error: error.message });
   }
 };
 const deleteManger = async (req, res) => {

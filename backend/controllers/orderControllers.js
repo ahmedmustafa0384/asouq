@@ -1,8 +1,7 @@
-const Order = require("../model/orderModel");
+const { createOrder: createOrderService, approveOrder: approveOrderService, deleteOrder: deleteOrderService } = require("../services/orderService");
 const Product = require("../model/productModel");
 const Market = require("../model/marketModel");
-const Representative = require("../model/representativeModel");
-const User = require("../model/userModel");
+const { escapeRegex } = require("../utils/pagination");
 
 // إنشاء طلب جديد
 const createOrder = async (req, res) => {
@@ -10,53 +9,14 @@ const createOrder = async (req, res) => {
     if (!req.user) {
       return res.status(401).json({ message: "يرجي تسجيل الدخول" });
     }
-    let representative = null;
-    let custmer = "null";
-    if (
-      req.user.role == "representative" ||
-      req.user.role == "manger" ||
-      req.user.role == "admin"
-    ) {
-      custmer = req.body.client;
-      representative = req.user.id;
-    }
-    if (req.user.role == "user") {
-      const user = await User.findById(req.user.id, ["name"]);
-      custmer = user.name;
-    }
-    const { productId, note, phone, address, quantity } = req.body;
-    const product = await Product.findById(productId, [
-      "market",
-      "price",
-      "title",
-    ]);
-    if (!product) {
-      return res.status(404).json({ message: "المنتج غير موجود" });
-    }
-    // حساب المبلغ الإجمالي
-    let totalAmount = product.price * quantity;
-    const newOrder = new Order({
-      client: custmer,
-      product: productId,
-      totalAmount,
-      market: product.market,
-      notes: note,
-      phone: phone,
-      address: address,
-      quantity: quantity,
-      approved: false,
-      ...(representative && { representative }),
-    });
-    await newOrder.save();
-
-    // إرسال إشعار للمتجر
+    const newOrder = await createOrderService({ user: req.user, body: req.body });
     res.status(201).json({
       message: "تم إنشاء الطلب بنجاح",
       data: newOrder,
     });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "حدث خطأ في الخادم" });
+    res.status(error.status || 500).json({ message: error.message || "حدث خطأ في الخادم" });
   }
 };
 
@@ -68,61 +28,43 @@ const getAllOrdersForRep = async (req, res) => {
 
   try {
     let data = [];
+    let orders = [];
     if (req.user.role == "representative") {
-      const orders = await Order.find({ representative: req.user.id }, [
+      orders = await Order.find({ representative: req.user.id }, [
         "client",
         "product",
         "quantity",
       ]);
-      for (const order of orders) {
-        const product = await Product.findById(order.product, ["title"]);
-        const ordardata = {
-          id: order._id,
-          client: order.client,
-          product: product.title,
-          quantity: order.quantity,
-          approved: order.approved,
-        };
-        data.push(ordardata);
-      }
     }
     if (req.user.role == "market") {
-      const orders = await Order.find({ market: req.user.id, approved: true }, [
+      orders = await Order.find({ market: req.user.id, approved: true }, [
         "client",
         "product",
         "quantity",
       ]);
-      console.log({ orders: orders });
-      for (const order of orders) {
-        const product = await Product.findById(order.product, ["title"]);
-        const ordardata = {
-          id: order._id,
-          client: order.client,
-          product: product && product.title ? product.title : "غير متوفر",
-          quantity: order.quantity,
-          approved: order.approved,
-        };
-        data.push(ordardata);
-      }
     }
     if (req.user.role == "admin" || req.user.role == "manger") {
-      const orders = await Order.find({ approved: true }, [
+      orders = await Order.find({ approved: true }, [
         "client",
         "product",
         "quantity",
       ]);
-      for (const order of orders) {
-        const product = await Product.findById(order.product, ["title"]);
-        console.log(product);
-        const ordardata = {
-          id: order._id,
-          client: order.client,
-          product: product && product.title ? product.title : "غير متوفر",
-          quantity: order.quantity,
-          approved: order.approved,
-        };
-        data.push(ordardata);
-      }
+    }
+
+    // Batch product lookups instead of per-order findById (N+1 fix)
+    const productIds = [...new Set(orders.map((o) => String(o.product)))];
+    const products = await Product.find({ _id: { $in: productIds } }, "title");
+    const productMap = new Map(products.map((p) => [String(p._id), p.title]));
+
+    for (const order of orders) {
+      const ordardata = {
+        id: order._id,
+        client: order.client,
+        product: productMap.get(String(order.product)) || "غير متوفر",
+        quantity: order.quantity,
+        approved: order.approved,
+      };
+      data.push(ordardata);
     }
 
     console.log(data);
@@ -142,13 +84,17 @@ const getOrderByState = async (req, res) => {
     "product",
     "quantity",
   ]);
+
+  // Batch product lookups instead of per-order findById (N+1 fix)
+  const productIds = [...new Set(orders.map((o) => String(o.product)))];
+  const products = await Product.find({ _id: { $in: productIds } }, "title");
+  const productMap = new Map(products.map((p) => [String(p._id), p.title]));
+
   for (const order of orders) {
-    const product = await Product.findById(order.product, ["title"]);
-    console.log(product);
     const ordardata = {
       id: order._id,
       client: order.client,
-      product: product ? product.title : "غير متوفر",
+      product: productMap.get(String(order.product)) || "غير متوفر",
       quantity: order.quantity,
     };
     data.push(ordardata);
@@ -171,6 +117,9 @@ const getOrderById = async (req, res) => {
       "totalAmount",
     ]);
     console.log(order);
+    if (!order) {
+      return res.status(404).json({ message: "Order not found" });
+    }
     const product = await Product.findById(order.product, ["title", "market"]);
     if (!product) {
       const ordardata = {
@@ -217,9 +166,9 @@ const getOrderSearch = async (req, res) => {
     if (!req.user) {
       return res.status(401).json({ message: "يرجي تسجيل الدخول" });
     }
-    if (req.user.role == "representative") {
-      const searchRegex = new RegExp(req.params.search, "i");
+    const searchRegex = new RegExp(escapeRegex(req.params.search), "i");
 
+    if (req.user.role == "representative") {
       const orders = await Order.find({
         representative: req.user.id,
         $or: [
@@ -228,49 +177,58 @@ const getOrderSearch = async (req, res) => {
           { address: searchRegex },
         ],
       }).populate("product", "title");
+
+      // Batch product lookups instead of per-order findById (N+1 fix)
+      const productIds = [...new Set(orders.map((o) => String(o.product)))];
+      const products = await Product.find({ _id: { $in: productIds } }, "title");
+      const productMap = new Map(products.map((p) => [String(p._id), p.title]));
+
       for (const order of orders) {
-        const product = await Product.findById(order.product, ["title"]);
         const ordardata = {
           id: order._id,
           client: order.client,
-          product: product.title,
+          product: productMap.get(String(order.product)) || "غير متوفر",
           quantity: order.quantity,
         };
         data.push(ordardata);
       }
     }
     if (req.user.role == "market") {
-      const searchRegex = new RegExp(req.params.search, "i");
-
       const orders = await Order.find({
         market: req.user.id,
         $or: [{ client: searchRegex }],
       }).populate("product", "title");
-      console.log(orders);
+
+      // Batch product lookups instead of per-order findById (N+1 fix)
+      const productIds = [...new Set(orders.map((o) => String(o.product)))];
+      const products = await Product.find({ _id: { $in: productIds } }, "title");
+      const productMap = new Map(products.map((p) => [String(p._id), p.title]));
+
       for (const order of orders) {
-        const product = await Product.findById(order.product, ["title"]);
         const ordardata = {
           id: order._id,
           client: order.client,
-          product: product.title,
+          product: productMap.get(String(order.product)) || "غير متوفر",
           quantity: order.quantity,
         };
         data.push(ordardata);
       }
     }
     if (req.user.role == "admin" || req.user.role == "manger") {
-      const searchRegex = new RegExp(req.params.search, "i");
-
       const orders = await Order.find({
         $or: [{ client: searchRegex }],
       }).populate("product", "title");
-      console.log(orders);
+
+      // Batch product lookups instead of per-order findById (N+1 fix)
+      const productIds = [...new Set(orders.map((o) => String(o.product)))];
+      const products = await Product.find({ _id: { $in: productIds } }, "title");
+      const productMap = new Map(products.map((p) => [String(p._id), p.title]));
+
       for (const order of orders) {
-        const product = await Product.findById(order.product, ["title"]);
         const ordardata = {
           id: order._id,
           client: order.client,
-          product: product.title,
+          product: productMap.get(String(order.product)) || "غير متوفر",
           quantity: order.quantity,
         };
         data.push(ordardata);
@@ -290,34 +248,25 @@ const getOrderSearch = async (req, res) => {
 // حذف طلب
 const approveOrder = async (req, res) => {
   try {
-    const order = await Order.findByIdAndUpdate(
-      req.params.id,
-      { approved: true },
-      { new: true },
-    );
+    const updated = await approveOrderService({ user: req.user, orderId: req.params.id });
     res.status(200).json({
       message: "تم تحديث حالة الطلب بنجاح",
-      data: order,
+      data: updated,
     });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "حدث خطأ في الخادم" });
+    res.status(error.status || 500).json({ message: error.message || "حدث خطأ في الخادم" });
   }
 };
 const deleteOrder = async (req, res) => {
   try {
-    const order = await Order.findByIdAndDelete(req.params.id);
-
-    if (!order) {
-      return res.status(404).json({ message: "الطلب غير موجود" });
-    }
-
+    await deleteOrderService({ user: req.user, orderId: req.params.id });
     res.status(200).json({
       message: "تم حذف الطلب بنجاح",
     });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "حدث خطأ في الخادم" });
+    res.status(error.status || 500).json({ message: error.message || "حدث خطأ في الخادم" });
   }
 };
 

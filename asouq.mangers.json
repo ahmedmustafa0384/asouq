@@ -1,40 +1,22 @@
-[{
-  "_id": {
-    "$oid": "6a5a377b292628ce0ae76210"
+[
+  {
+    "name": "أحمد مصطفى",
+    "email": "ahmed.manager@asouq.com",
+    "password": "<DEMO_PLACEHOLDER_PASSWORD>",
+    "role": "admin",
+    "phone": "01012345678",
+    "identityFront": "img_front_admin_1.jpg",
+    "identityBack": "img_back_admin_1.jpg",
+    "accounts": "15000"
   },
-  "name": "أحمد مصطفى",
-  "email": "ahmed.manager@asouq.com",
-  "password": "password123",
-  "role": "admin",
-  "phone": "01012345678",
-  "identityFront": "img_front_admin_1.jpg",
-  "identityBack": "img_back_admin_1.jpg",
-  "accounts": "15000",
-  "createdAt": {
-    "$date": "2026-07-17T14:08:59.504Z"
-  },
-  "updatedAt": {
-    "$date": "2026-07-17T14:08:59.504Z"
-  },
-  "__v": 0
-},
-{
-  "_id": {
-    "$oid": "6a5a377b292628ce0ae76211"
-  },
-  "name": "محمود رأفت",
-  "email": "mahmoud.manger@asouq.com",
-  "password": "password123",
-  "role": "manger",
-  "phone": "01112345678",
-  "identityFront": "img_front_manager_2.jpg",
-  "identityBack": "img_back_manager_2.jpg",
-  "accounts": "0",
-  "createdAt": {
-    "$date": "2026-07-17T14:08:59.505Z"
-  },
-  "updatedAt": {
-    "$date": "2026-07-17T14:08:59.505Z"
-  },
-  "__v": 0
-}]
+  {
+    "name": "محمود رأفت",
+    "email": "mahmoud.manger@asouq.com",
+    "password": "<DEMO_PLACEHOLDER_PASSWORD>",
+    "role": "manger",
+    "phone": "01112345678",
+    "identityFront": "img_front_manager_2.jpg",
+    "identityBack": "img_back_manager_2.jpg",
+    "accounts": "0"
+  }
+]

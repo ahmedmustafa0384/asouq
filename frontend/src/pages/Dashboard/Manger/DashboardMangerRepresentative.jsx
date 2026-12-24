@@ -84,7 +84,7 @@ export default function DashboardMangerRepresentative() {
       })
       .catch((error) => {
          
-        setError(error.massage);
+        setError(error.message);
       });
   };
   const getIdentity = async (id) => {

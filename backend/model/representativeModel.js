@@ -80,5 +80,10 @@ const representativeSchema = new mongoose.Schema(
     timestamps: true,
   },
 );
+
+representativeSchema.index({ approved: 1 });
+representativeSchema.index({ email: 1 });
+representativeSchema.index({ phone: 1 });
+
 const Representative = mongoose.model("Representative", representativeSchema);
 module.exports = Representative;

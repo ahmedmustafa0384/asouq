@@ -11,30 +11,29 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   // دالة للتحقق من المصادقة
   const checkAuth = async () => {
-      const token = localStorage.getItem("token");
+    const token = localStorage.getItem("token");
 
-  try {
+    try {
       const response = await axiosConfige.get("/auth/user/checkauth", {
         headers: {
-          Authorization: token,
+          Authorization: `Bearer ${token}`,
         },
       });
 
-    if (response.status === 200) {
-      const userData = response.data;
-      setUser(userData);
-      setIsAuthenticated(true);
-    } else {
+      if (response.status === 200) {
+        const userData = response.data;
+        setUser(userData);
+        setIsAuthenticated(true);
+      } else {
+        setUser(null);
+        setIsAuthenticated(false);
+      }
+    } catch (error) {
+      console.error("Authentication check failed:", error);
       setUser(null);
       setIsAuthenticated(false);
     }
-  } catch (error) {
-    console.error("Authentication check failed:", error);
-    setUser(null);
-    setIsAuthenticated(false);
-  }
-};
-
+  };
 
   // التحقق من المصادقة عند تحميل التطبيق
   useEffect(() => {

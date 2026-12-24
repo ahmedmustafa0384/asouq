@@ -1,0 +1,11 @@
+node_modules
+npm-debug.log
+*.pem
+*.key
+*.env
+Dockerfile
+.dockerignore
+.git
+.gitignore
+vercel.json
+dist

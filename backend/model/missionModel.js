@@ -15,7 +15,7 @@ const missionSchema = new mongoose.Schema(
     },
     manger: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "manger",
+      ref: "Manger",
       required: true,
     },
     products: [
@@ -42,5 +42,11 @@ const missionSchema = new mongoose.Schema(
     timestamps: true,
   },
 );
+
+missionSchema.index({ market: 1, approved: 1 });
+missionSchema.index({ representative: 1, complete: 1 });
+missionSchema.index({ manger: 1, complete: 1 });
+missionSchema.index({ complete: 1, approved: 1 });
+
 const Mission = mongoose.model("Mission", missionSchema);
 module.exports = Mission;

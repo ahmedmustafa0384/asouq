@@ -11,12 +11,12 @@ const {
   forgotPassword,
   resetPassword,
 } = require("../controllers/userController");
-const { checkAuth } = require("../middleware/authMiddleware");
-router.get("/", getAllUser);
+const { checkAuth, isManger, isAuth } = require("../middleware/authMiddleware");
+router.get("/", isManger, getAllUser);
 router.get("/checkauth", checkAuth);
-router.get("/searsh/:name", searchInUser);
-router.get("/:id", getUserById);
-router.delete("/:id", deleteUser);
+router.get("/searsh/:name", isManger, searchInUser);
+router.get("/:id", isAuth, getUserById);
+router.delete("/:id", isManger, deleteUser);
 router.post("/login", login);
 router.post("/register", register);
 router.post("/google", google);

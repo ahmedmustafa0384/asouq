@@ -26,11 +26,10 @@ const productSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
-      unique: true,
     },
     market: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
+      ref: "Market",
       required: true,
     },
     reviews: [reviewSchema],
@@ -44,5 +43,9 @@ const productSchema = new mongoose.Schema(
     timestamps: true,
   },
 );
+
+productSchema.index({ market: 1, approved: 1 });
+productSchema.index({ approved: 1 });
+
 const Product = mongoose.model("Product", productSchema);
 module.exports = Product;

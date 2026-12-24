@@ -35,22 +35,22 @@ const seedDatabase = async () => {
       {
         name: "أحمد مصطفى",
         email: "ahmed.manager@asouq.com",
-        password: "password123", // طولها بين 7 و 64
+        password: process.env.DEMO_MANAGER_PASSWORD || "password123",
         role: "admin",
         phone: "01012345678",
         identityFront: "img_front_admin_1.jpg",
         identityBack: "img_back_admin_1.jpg",
-        accounts: "15000",
+        accounts: 15000,
       },
       {
         name: "محمود رأفت",
         email: "mahmoud.manger@asouq.com",
-        password: "password123",
+        password: process.env.DEMO_MANAGER_PASSWORD || "password123",
         role: "manger",
         phone: "01112345678",
         identityFront: "img_front_manager_2.jpg",
         identityBack: "img_back_manager_2.jpg",
-        accounts: "0",
+        accounts: 0,
       },
     ]);
 
@@ -60,11 +60,11 @@ const seedDatabase = async () => {
         name: "متجر التوحيد والنور",
         email: "tawhid@market.com",
         password: "marketpassword1",
-        phone: "01223456789", // 11 رقم ومطابق للـ Regex
+        phone: "01223456789",
         BusinessRecords: "BR-998877",
         taxID: "TAX-112233",
         role: "market",
-        accounts: "4500",
+        accounts: 4500,
         approved: true,
       },
       {
@@ -75,7 +75,7 @@ const seedDatabase = async () => {
         BusinessRecords: "BR-445566",
         taxID: "TAX-445566",
         role: "market",
-        accounts: "0",
+        accounts: 0,
         approved: false,
       },
     ]);
@@ -106,8 +106,8 @@ const seedDatabase = async () => {
         identityFront: "rep_front_1.jpg",
         identityBack: "rep_back_1.jpg",
         role: "representative",
-        location: { longitude: 31.2357, latitude: 30.0444 }, // إحداثيات القاهرة كمثال
-        accounts: "350",
+        location: { longitude: 31.2357, latitude: 30.0444 },
+        accounts: 350,
         approved: true,
       },
     ]);

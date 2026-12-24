@@ -15,25 +15,25 @@ const {
   resetPassword,
   forgotPassword,
 } = require("../controllers/representativeController");
-const { isRep, isManger } = require("../middleware/authMiddleware");
+const { isRep, isManger, isAuth } = require("../middleware/authMiddleware");
 const uploadFields = upload.fields([
   { name: "identityFront", maxCount: 1 },
   { name: "identityBack", maxCount: 1 },
 ]);
-console.log(
-  "uploadFields",
-  upload.fields([
-    { name: "identityFront", maxCount: 1 },
-    { name: "identityBack", maxCount: 1 },
-  ]),
-);
-router.get("/approved/:state", getAllRepresentative);
-router.get("/approvedData/:id", approveData);
+// console.log(
+//   "uploadFields",
+//   upload.fields([
+//     { name: "identityFront", maxCount: 1 },
+//     { name: "identityBack", maxCount: 1 },
+//   ]),
+// );
+router.get("/approved/:state", isManger, getAllRepresentative);
+router.get("/approvedData/:id", isManger, approveData);
 router.get("/dashboard", isRep, repDashboard);
 router.put("/account", isManger, updataAccount);
-router.get("/searsh/:name", searchInRepresentative);
-router.get("/:id", getRepresentativeById);
-router.delete("/:id", deleteRepresentative);
+router.get("/searsh/:name", isManger, searchInRepresentative);
+router.get("/:id", isAuth, getRepresentativeById);
+router.delete("/:id", isManger, deleteRepresentative);
 router.put("/", isRep, uploudLocation);
 router.post("/login", login);
 router.post("/register", uploadFields, register);

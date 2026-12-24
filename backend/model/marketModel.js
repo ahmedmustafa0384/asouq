@@ -71,5 +71,10 @@ const marketSchema = new mongoose.Schema(
     timestamps: true,
   },
 );
+
+marketSchema.index({ approved: 1 });
+marketSchema.index({ email: 1 });
+marketSchema.index({ phone: 1 });
+
 const Market = mongoose.model("Market", marketSchema);
 module.exports = Market;

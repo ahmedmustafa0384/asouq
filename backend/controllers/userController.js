@@ -3,6 +3,7 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const { OAuth2Client } = require("google-auth-library");
 const sendEmail = require("../utils/sendEmail");
+const { buildResetUrl } = require("../utils/resetUrl");
 
 const getAllUser = async (req, res) => {
   try {
@@ -57,7 +58,7 @@ const login = async (req, res) => {
     }
     const isPasswordCorrect = await bcrypt.compare(password, user.password);
     if (!isPasswordCorrect) {
-      return res.status(400).json({ message: "Invalid credentials" });
+      return res.status(401).json({ message: "Invalid credentials" });
     }
     const token = jwt.sign(
       { email: user.email, id: user._id, role: user.role },
@@ -66,7 +67,8 @@ const login = async (req, res) => {
     );
     res.status(200).json({ user, token });
   } catch (error) {
-    atus(500).json({ message: "Something went wrong", error });
+    console.error("Login error:", error);
+    return res.status(500).json({ message: "Something went wrong", error });
   }
 };
 const register = async (req, res) => {
@@ -84,6 +86,7 @@ const register = async (req, res) => {
       name,
       email,
       password: hashedPassword,
+      role: "user",
     };
     const user = await User.create(userData);
     res.status(201).json(user);
@@ -139,18 +142,22 @@ const forgotPassword = async (req, res) => {
   const { email } = req.body;
   try {
     const user = await User.findOne({ email });
-    if (!user) return res.status(404).json({ message: "User not found" });
+    if (!user) {
+      // Avoid user enumeration: respond as if the email was accepted
+      return res.json({ message: "رابط تحديث كلمة السر تم ارساله الي بريدك" });
+    }
 
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
       expiresIn: "1h",
     });
 
-    const resetLink = `http://a-souq/reset-password/user/${token}`;
+    const resetLink = buildResetUrl(token, "/reset-password/user");
 
-    await sendEmail(
-      user.email,
-      "إعادة تعيين كلمة المرور",
-      `مرحباً ${user.name}،
+    try {
+      await sendEmail(
+        user.email,
+        "إعادة تعيين كلمة المرور",
+        `مرحباً ${user.name}،
 
         نود إعلامك بأننا تلقينا طلباً لإعادة تعيين كلمة المرور الخاصة بحسابك.
         
@@ -163,11 +170,18 @@ const forgotPassword = async (req, res) => {
         
         مع خالص التحيات،
         فريق a-souq.com`,
-    );
+      );
+    } catch (mailError) {
+      console.error("Email send error:", mailError.message);
+      return res
+        .status(500)
+        .json({ message: "فشل إرسال رابط إعادة تعيين كلمة المرور" });
+    }
 
     res.json({ message: "رابط تحديث كلمة السر تم ارساله الي بريدك" });
   } catch (error) {
-    console.log(error);
+    console.error("Forgot password error:", error.message);
+    return res.status(500).json({ message: "Something went wrong" });
   }
 };
 const resetPassword = async (req, res) => {

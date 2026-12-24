@@ -50,7 +50,7 @@ export default function DashboardRepCompletMission() {
 
 
   if (loading) return <LoadingSpinner />;
-  if (error) return <h1 style={{ textAlign: "center" }}>{error.massage}</h1>;
+  if (error) return <h1 style={{ textAlign: "center" }}>{error.message}</h1>;
 
   return (
     <main>

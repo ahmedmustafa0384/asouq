@@ -24,7 +24,7 @@ export default function Home() {
           setLoading(false);
         })
         .catch((error) => {
-          setError(error.massage);
+          setError(error.message);
         });
     };
     fetchData();
@@ -39,7 +39,7 @@ export default function Home() {
         setProducts(res.data.data);
       })
       .catch((error) => {
-        setError(error.massage);
+        setError(error.message);
       });
   };
   if (error) return <div>{error}</div>;

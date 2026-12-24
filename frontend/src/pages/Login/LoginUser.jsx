@@ -69,23 +69,29 @@ export default function Login() {
           <span>أو</span>
         </div>
         <div className={Style.btns}>
-          <GoogleOAuthProvider clientId="1015142731368-v92q279f20boeaiomgve2s6psoh7nogj.apps.googleusercontent.com">
-            <GoogleLogin
-              onSuccess={async (credentialResponse) => {
-                try {
-                  const res = await loginWithGoogle(
-                    credentialResponse.credential
-                  );
-                  setUser(res);
-                  navigate("/dashboard");
-                  window.location.reload();
-                } catch (error) {
-                  console.error("Login Failed:", error);
-                }
-              }}
-              onError={() => console.log("Login Failed")}
-            />
-          </GoogleOAuthProvider>
+          {import.meta.env.VITE_GOOGLE_CLIENT_ID ? (
+            <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
+              <GoogleLogin
+                onSuccess={async (credentialResponse) => {
+                  try {
+                    const res = await loginWithGoogle(
+                      credentialResponse.credential
+                    );
+                    setUser(res);
+                    navigate("/dashboard");
+                    window.location.reload();
+                  } catch (error) {
+                    console.error("Login Failed:", error);
+                  }
+                }}
+                onError={() => console.log("Login Failed")}
+              />
+            </GoogleOAuthProvider>
+          ) : (
+            <button disabled className={Style.submitBtn}>
+              تسجيل الدخول عبر جوجل غير مهيأ
+            </button>
+          )}
         </div>
         <Link to={"/register/user"}>ليس لدي حساب</Link>
       </div>

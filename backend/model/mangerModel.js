@@ -12,10 +12,11 @@ const mangerSchema = new mongoose.Schema(
       required: true,
       unique: true,
       trim: true,
-      validator(value) {
-        if (!validator.isEmail(value)) {
-          throw new Error("Invalid email");
-        }
+      validate: {
+        validator: function (value) {
+          return validator.isEmail(value);
+        },
+        message: "Invalid email",
       },
     },
     password: {
@@ -43,12 +44,10 @@ const mangerSchema = new mongoose.Schema(
     identityFront: {
       type: String,
       required: true,
-      unique: true,
     },
     identityBack: {
       type: String,
       required: true,
-      unique: true,
     },
     accounts: {
       type: String,
@@ -59,5 +58,9 @@ const mangerSchema = new mongoose.Schema(
     timestamps: true,
   },
 );
+
+mangerSchema.index({ role: 1 });
+mangerSchema.index({ email: 1 });
+
 const Manger = mongoose.model("Manger", mangerSchema);
 module.exports = Manger;

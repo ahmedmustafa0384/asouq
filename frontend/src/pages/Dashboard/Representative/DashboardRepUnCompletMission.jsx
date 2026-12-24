@@ -62,7 +62,7 @@ export default function DashboardRepUnCompletMission() {
   if (error)
     return (
       <main>
-        <h1 style={{ textAlign: "center" }}>{error.massage}</h1>
+        <h1 style={{ textAlign: "center" }}>{error.message}</h1>
       </main>
     );
   

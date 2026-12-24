@@ -1,3 +1,4 @@
+const { escapeRegex } = require("../utils/pagination");
 const Representative = require("../model/representativeModel");
 const Mission = require("../model/missionModel");
 const bcrypt = require("bcrypt");
@@ -6,6 +7,7 @@ const jwt = require("jsonwebtoken");
 const mongoose = require("mongoose");
 const { uploadImage, DeleteFile } = require("../utils/fileUploader");
 const sendEmail = require("../utils/sendEmail");
+const { buildResetUrl } = require("../utils/resetUrl");
 
 const repDashboard = async (req, res) => {
   let data = {};
@@ -51,21 +53,36 @@ const getAllRepresentative = async (req, res) => {
       ]);
     }
 
-    for (const rep of representatives) {
-      const missionComplet = await Mission.countDocuments({
-        complete: true,
-        representative: rep.id,
-      });
-      const missionUnComplet = await Mission.countDocuments({
-        complete: false,
-        representative: rep.id,
-      });
+    // Batch mission counts per rep instead of per-rep countDocuments loops (N+1 fix)
+    const repIds = representatives.map((r) => r.id);
+    const missionStats = await Mission.aggregate([
+      { $match: { representative: { $in: repIds } } },
+      {
+        $group: {
+          _id: "$representative",
+          completeCount: {
+            $sum: { $cond: [{ $eq: ["$complete", true] }, 1, 0] },
+          },
+          incompleteCount: {
+            $sum: { $cond: [{ $eq: ["$complete", false] }, 1, 0] },
+          },
+        },
+      },
+    ]);
+    const statsMap = new Map(
+      missionStats.map((s) => [String(s._id), s])
+    );
 
+    for (const rep of representatives) {
+      const stats = statsMap.get(String(rep.id)) || {
+        completeCount: 0,
+        incompleteCount: 0,
+      };
       const newRep = {
         id: rep.id,
         name: rep.name,
-        missionComplet: missionComplet,
-        missionUnComplet: missionUnComplet,
+        missionComplet: stats.completeCount,
+        missionUnComplet: stats.incompleteCount,
       };
       data.push(newRep);
     }
@@ -78,29 +95,47 @@ const searchInRepresentative = async (req, res) => {
   let data = [];
   let representative;
   try {
-    if (req.params.name == "undefined") {
+    const name = req.params.name;
+    const regex = name && name !== "undefined" ? new RegExp(escapeRegex(name), "i") : null;
+    if (!regex) {
       representative = await Representative.find({}, ["name", "id"]);
     } else {
       representative = await Representative.find(
-        { name: { $regex: req.params.name } },
+        { name: regex },
         ["name", "id"],
       );
     }
-    for (const rep of representative) {
-      const missionComplet = await Mission.countDocuments({
-        complete: true,
-        representative: rep.id,
-      });
-      const missionUnComplet = await Mission.countDocuments({
-        complete: false,
-        representative: rep.id,
-      });
 
+    // Batch mission counts per rep instead of per-rep countDocuments loops (N+1 fix)
+    const repIds = representative.map((r) => r.id);
+    const missionStats = await Mission.aggregate([
+      { $match: { representative: { $in: repIds } } },
+      {
+        $group: {
+          _id: "$representative",
+          completeCount: {
+            $sum: { $cond: [{ $eq: ["$complete", true] }, 1, 0] },
+          },
+          incompleteCount: {
+            $sum: { $cond: [{ $eq: ["$complete", false] }, 1, 0] },
+          },
+        },
+      },
+    ]);
+    const statsMap = new Map(
+      missionStats.map((s) => [String(s._id), s])
+    );
+
+    for (const rep of representative) {
+      const stats = statsMap.get(String(rep.id)) || {
+        completeCount: 0,
+        incompleteCount: 0,
+      };
       const newRep = {
         id: rep.id,
         name: rep.name,
-        missionComplet: missionComplet,
-        missionUnComplet: missionUnComplet,
+        missionComplet: stats.completeCount,
+        missionUnComplet: stats.incompleteCount,
       };
       data.push(newRep);
     }
@@ -179,37 +214,22 @@ const deleteRepresentative = async (req, res) => {
 };
 const updataAccount = async (req, res) => {
   const { id, account } = req.body;
+  const amount = parseFloat(account);
+  if (isNaN(amount)) {
+    return res.status(400).json({ message: "Invalid amount" });
+  }
   try {
-    const representative = await Representative.findById(id, ["accounts"]);
+    const representative = await Representative.findByIdAndUpdate(
+      id,
+      { $inc: { accounts: amount } },
+      { new: true }
+    );
     if (!representative) {
       return res.status(404).json({ message: "Representative not found" });
     }
-    const totalaccounts = +representative.accounts + +account;
-
-    // Add await here to execute the query
-    const rep = await Representative.findOneAndUpdate(
-      { _id: id },
-      { accounts: totalaccounts },
-      { new: true },
-    );
-
-    // Convert to plain object or select specific fields
-    const repData = rep.toObject
-      ? rep.toObject()
-      : {
-          _id: rep._id,
-          name: rep.name,
-          accounts: rep.accounts,
-          // Add other fields you need
-        };
-
-    res
-      .status(200)
-      .json({ message: "Account updated successfully", data: repData });
+    res.status(200).json({ message: "Account updated successfully", data: representative });
   } catch (error) {
-    res
-      .status(500)
-      .json({ message: "Error updating account", error: error.message });
+    res.status(500).json({ message: "Error updating account", error: error.message });
   }
 };
 
@@ -320,6 +340,7 @@ const register = async (req, res) => {
       password: hashedPassword,
       role: "representative",
       approved: false,
+      accounts: "0",
       phone,
       identityFront: identityFrontUrl,
       identityBack: identityBackUrl,
@@ -372,19 +393,22 @@ const forgotPassword = async (req, res) => {
   const { email } = req.body;
   try {
     const representative = await Representative.findOne({ email });
-    if (!representative)
-      return res.status(404).json({ message: "User not found" });
+    if (!representative) {
+      // Avoid user enumeration: respond as if the email was accepted
+      return res.json({ message: "رابط تحديث كلمة السر تم ارساله الي بريدك" });
+    }
 
     const token = jwt.sign({ id: representative._id }, process.env.JWT_SECRET, {
       expiresIn: "1h",
     });
 
-    const resetLink = `http://a-souq/reset-password/representative/${token}`;
+    const resetLink = buildResetUrl(token, "/reset-password/representative");
 
-    await sendEmail(
-      representative.email,
-      "إعادة تعيين كلمة المرور",
-      `مرحباً ${representative.name}،
+    try {
+      await sendEmail(
+        representative.email,
+        "إعادة تعيين كلمة المرور",
+        `مرحباً ${representative.name}،
 
         نود إعلامك بأننا تلقينا طلباً لإعادة تعيين كلمة المرور الخاصة بحسابك.
         
@@ -397,11 +421,18 @@ const forgotPassword = async (req, res) => {
         
         مع خالص التحيات،
         فريق a-souq.com`,
-    );
+      );
+    } catch (mailError) {
+      console.error("Email send error:", mailError.message);
+      return res
+        .status(500)
+        .json({ message: "فشل إرسال رابط إعادة تعيين كلمة المرور" });
+    }
 
     res.json({ message: "رابط تحديث كلمة السر تم ارساله الي بريدك" });
   } catch (error) {
-    console.log(error);
+    console.error("Forgot password error:", error.message);
+    return res.status(500).json({ message: "Something went wrong" });
   }
 };
 const resetPassword = async (req, res) => {
